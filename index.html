@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-key="title">Asistencia QR - Control de Asistencia Escolar</title>
+    
+    <meta name="description" content="" data-key="metaDescription">
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              // Mantendremos la paleta azul profesional
+              "primary": "#4A90E2", 
+              "secondary": "#50E3C2",
+              "background-light": "#F8F9FA",
+              "background-dark": "#101022",
+              "text-headings": "#333333",
+              "text-body": "#555555",
+            },
+            fontFamily: {
+              "display": ["Manrope", "sans-serif"],
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+    <link rel="stylesheet" href="styes/styles.css">
+</head>
+<body class="bg-background-light font-display text-text-body">
+
+    <nav class="fixed w-full bg-white/80 backdrop-blur-md shadow-sm z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="#inicio" class="flex items-center text-2xl font-bold text-primary">
+                        <span class="material-symbols-outlined align-middle mr-2">qr_code_scanner</span>
+                        <span data-key="navLogo">Asistencia QR</span>
+                    </a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#beneficios" class="text-text-body hover:text-primary transition" data-key="navBeneficios">Beneficios</a>
+                    <a href="#como-funciona" class="text-text-body hover:text-primary transition" data-key="navComoFunciona">Cómo Funciona</a>
+                    <a href="#reportes" class="text-text-body hover:text-primary transition" data-key="navReportes">Reportes</a>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="flex items-center space-x-2">
+                        <button id="lang-en" class="text-sm font-bold text-primary transition-opacity duration-200">EN</button>
+                        <span class="text-gray-300">|</span>
+                        <button id="lang-es" class="text-sm font-bold text-text-body transition-opacity duration-200 opacity-60">ES</button>
+                    </div>
+                    <button class="bg-primary text-white px-6 py-2 rounded-full font-bold hover:bg-opacity-90 transition transform hover:scale-105" data-key="navCta">
+                        Agenda una demo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section id="inicio" class="bg-white pt-32 pb-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <h1 class="text-5xl md:text-6xl font-extrabold text-text-headings mb-6 leading-tight" data-key="heroTitle">
+                        Registra la asistencia en segundos.<br>
+                        <span class="text-primary">Valida cada credencial al instante.</span>
+                    </h1>
+                    <p class="text-xl md:text-2xl mb-8 text-text-body" data-key="heroSubtitle">
+                        Digitaliza el pase de lista con tu smartphone. Sin hardware extra, con validación anti-fraude y reportes automáticos.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="bg-primary text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-opacity-90 transition transform hover:scale-105 pulse-glow flex items-center justify-center" data-key="heroBtnCta">
+                            <span class="material-symbols-outlined align-middle mr-2">event</span>Agenda una demo
+                        </button>
+                        <button class="border-2 border-primary text-primary px-8 py-4 rounded-full font-bold text-lg hover:bg-primary hover:text-white transition" data-key="heroBtnDemo">
+                            Ver Video Demo
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="relative float">
+                    <div class="w-full max-w-sm mx-auto">
+                        <div class="relative mx-auto border-gray-800 bg-gray-800 border-[14px] rounded-[2.5rem] h-[520px] w-[260px] shadow-xl">
+                            <div class="w-[120px] h-[18px] bg-gray-800 top-0 rounded-b-[1rem] left-1/2 -translate-x-1/2 absolute"></div>
+                            <div class="h-[32px] w-[3px] bg-gray-800 absolute -left-[17px] top-[102px] rounded-l-lg"></div>
+                            <div class="h-[52px] w-[3px] bg-gray-800 absolute -left-[17px] top-[145px] rounded-l-lg"></div>
+                            <div class="h-[52px] w-[3px] bg-gray-800 absolute -right-[17px] top-[120px] rounded-r-lg"></div>
+                            <div class="rounded-[2rem] overflow-hidden w-full h-full bg-background-dark flex flex-col items-center justify-center p-4">
+                                <span class="material-symbols-outlined !text-6xl text-primary">qr_code_scanner</span>
+                                <p class="text-white font-semibold mt-2" data-key="scannerTitle">Escaneando Credencial...</p>
+                                <div class="w-48 h-48 border-4 border-dashed border-gray-400 rounded-lg mt-4 relative overflow-hidden">
+                                    <div class="scanner-line"></div>
+                                </div>
+                                <div class="mt-4 bg-green-500/20 text-green-300 px-4 py-2 rounded-lg text-sm text-center">
+                                    <p data-key="scannerStatus">Cámara Activa. Conectado a Supabase.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="beneficios" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl md:text-5xl font-extrabold text-text-headings mb-4" data-key="stepsTitle">
+                    Control total en <span class="text-primary">3 pasos simples</span>
+                </h2>
+                <p class="text-xl text-text-body max-w-2xl mx-auto" data-key="stepsSubtitle">
+                    Optimizado para docentes. Inicia tu clase en segundos, no en minutos.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center p-8 rounded-xl bg-white card-hover fade-in">
+                    <span class="material-symbols-outlined !text-6xl mb-4 text-primary">qr_code_scanner</span>
+                    <h3 class="text-2xl font-bold text-text-headings mb-4" data-key="step1Title">1. Escanea el QR</h3>
+                    <p class="text-text-body text-lg" data-key="step1Desc">
+                        Abre la app, apunta tu cámara a la credencial del IPN (o cualquier QR) y listo.
+                    </p>
+                </div>
+
+                <div class="text-center p-8 rounded-xl bg-white card-hover fade-in" style="transition-delay: 0.1s;">
+                    <span class="material-symbols-outlined !text-6xl mb-4 text-primary">verified_user</span>
+                    <h3 class="text-2xl font-bold text-text-headings mb-4" data-key="step2Title">2. Valida al Instante</h3>
+                    <p class="text-text-body text-lg" data-key="step2Desc">
+                        La app verifica autenticidad, previene duplicados y registra la asistencia en Supabase.
+                    </p>
+                </div>
+
+                <div class="text-center p-8 rounded-xl bg-white card-hover fade-in" style="transition-delay: 0.2s;">
+                    <span class="material-symbols-outlined !text-6xl mb-4 text-primary">assessment</span>
+                    <h3 class="text-2xl font-bold text-text-headings mb-4" data-key="step3Title">3. Genera Reportes</h3>
+                    <p class="text-text-body text-lg" data-key="step3Desc">
+                        Visualiza faltas, presentes y tardanzas por alumno o grupo. Listo para compartir.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="como-funciona" class="py-20 bg-background-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl md:text-5xl font-extrabold text-text-headings mb-4" data-key="featuresTitle">
+                    Diseñado para <span class="text-primary">Instituciones</span>
+                </h2>
+                <p class="text-xl text-text-body max-w-2xl mx-auto" data-key="featuresSubtitle">
+                    Desde el aula hasta la dirección académica, cubrimos todo el flujo.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-md text-center card-hover fade-in">
+                    <span class="material-symbols-outlined !text-5xl mb-3 text-primary">phonelink_setup</span>
+                    <p class="font-semibold text-text-headings" data-key="feature1">Integración Supabase</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md text-center card-hover fade-in">
+                    <span class="material-symbols-outlined !text-5xl mb-3 text-primary">security</span>
+                    <p class="font-semibold text-text-headings" data-key="feature2">Anti-Fraude (Hash)</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md text-center card-hover fade-in">
+                    <span class="material-symbols-outlined !text-5xl mb-3 text-primary">schedule</span>
+                    <p class="font-semibold text-text-headings" data-key="feature3">Gestión de Sesiones</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md text-center card-hover fade-in">
+                    <span class="material-symbols-outlined !text-5xl mb-3 text-primary">running_with_errors</span>
+                    <p class="font-semibold text-text-headings" data-key="feature4">Control de Tardanzas</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md text-center card-hover fade-in">
+                    <span class="material-symbols-outlined !text-5xl mb-3 text-primary">cloud_sync</span>
+                    <p class="font-semibold text-text-headings" data-key="feature5">Sincronización Real</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md text-center card-hover fade-in">
+                    <span class="material-symbols-outlined !text-5xl mb-3 text-primary">signal_wifi_off</span>
+                    <p class="font-semibold text-text-headings" data-key="feature6">Modo Offline</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md text-center card-hover fade-in">
+                    <span class="material-symbols-outlined !text-5xl mb-3 text-primary">school</span>
+                    <p class="font-semibold text-text-headings" data-key="feature7">Foco en IPN</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md text-center card-hover fade-in">
+                    <span class="material-symbols-outlined !text-5xl mb-3 text-primary">admin_panel_settings</span>
+                    <p class="font-semibold text-text-headings" data-key="feature8">Trazabilidad (Auditoría)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reportes" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl md:text-5xl font-extrabold text-text-headings mb-4" data-key="reportsTitle">
+                    Analítica que <span class="text-primary">Toma Decisiones</span>
+                </h2>
+                <p class="text-xl text-text-body max-w-2xl mx-auto" data-key="reportsSubtitle">
+                    Métricas claras para directores, coordinadores y docentes. Todo en un solo lugar.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <div class="bg-background-light p-8 rounded-xl">
+                        <h3 class="text-2xl font-bold text-text-headings mb-6 text-center" data-key="chartTitle">Reporte de Asistencia (Grupo 3CM1)</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="attendanceChart"></canvas>
+                        </div>
+                        <div class="mt-6 bg-white p-4 rounded-xl">
+                            <p class="text-sm text-text-body text-center flex items-center justify-center">
+                                <span class="material-symbols-outlined text-primary mr-2">lightbulb</span>
+                                <span data-key="chartTooltip"><strong class="text-text-headings mr-1">Esto significa:</strong> Identifica patrones de ausentismo rápidamente para mejorar la retención estudiantil.</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6 fade-in">
+                    <div class="bg-white p-6 rounded-lg border-l-4 border-green-500 shadow-sm">
+                        <div class="flex items-center gap-4">
+                            <span class="material-symbols-outlined !text-4xl text-green-500">check_circle</span>
+                            <div>
+                                <h4 class="font-bold text-text-headings mb-2" data-key="reportsPresentTitle">Presentes (18)</h4>
+                                <p class="text-text-body" data-key="reportsPresentDesc">Registros validados y sincronizados. Conteo exacto en tiempo real.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-lg border-l-4 border-yellow-500 shadow-sm">
+                        <div class="flex items-center gap-4">
+                            <span class="material-symbols-outlined !text-4xl text-yellow-500">warning</span>
+                            <div>
+                                <h4 class="font-bold text-text-headings mb-2" data-key="reportsLateTitle">Tardanzas (3)</h4>
+                                <p class="text-text-body" data-key="reportsLateDesc">Cálculo automático de minutos de retraso vs. hora de clase programada.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-lg border-l-4 border-red-500 shadow-sm">
+                        <div class="flex items-center gap-4">
+                            <span class="material-symbols-outlined !text-4xl text-red-500">error</span>
+                            <div>
+                                <h4 class="font-bold text-text-headings mb-2" data-key="reportsAbsentTitle">Faltas (2)</h4>
+                                <p class="text-text-body" data-key="reportsAbsentDesc">Reportes listos para compartir con control escolar o seguimiento académico.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="fade-in">
+                <h2 class="text-4xl md:text-5xl font-extrabold text-text-headings mb-6" data-key="ctaTitle">
+                    ¿Listo para Digitalizar tu Institución?
+                </h2>
+                <p class="text-xl text-text-body mb-8 max-w-2xl mx-auto" data-key="ctaSubtitle">
+                    Agenda una demo gratuita y descubre por qué el IPN y otras instituciones confían en nuestra solución.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+                    <button class="bg-primary text-white px-10 py-5 rounded-full font-bold text-xl hover:shadow-2xl transition transform hover:scale-105 pulse-glow flex items-center justify-center" data-key="ctaButton">
+                        <span class="material-symbols-outlined align-middle mr-2">event_available</span> Agendar una Demo de 30 min
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-center gap-8 text-sm text-text-body">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-green-500">cloud_done</span>
+                        <span data-key="ctaTag1">Integración SaaS</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-green-500">support_agent</span>
+                        <span data-key="ctaTag2">Soporte Onboarding</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-green-500">verified</span>
+                        <span data-key="ctaTag3">Validado Anti-fraude</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-background-dark text-gray-400 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="flex items-center justify-center text-2xl font-bold text-primary mb-4">
+                <span class="material-symbols-outlined align-middle mr-2">qr_code_scanner</span>
+                <span data-key="footerLogo">Asistencia QR</span>
+            </div>
+            <p class="mb-4" data-key="footerSubtitle">Digitalizando la asistencia escolar.</p>
+            <p class="text-sm" data-key="footerRights">&copy; 2025 Asistencia QR. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="Js/script.js"></script>
+</body>
+</html>
